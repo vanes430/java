@@ -10,8 +10,8 @@ mkdir -p ../target
 
 for VERSION in "${VERSIONS[@]}"; do
     echo "--- Fetching URLs for BellSoft Java ${VERSION} ---"
-    URL_X64=$(curl -s "https://api.bell-sw.com/v1/liberica/releases?version-feature=${VERSION}&os=linux&arch=x86&bitness=64&package-type=tar.gz&bundle-type=jdk" | jq -r ".[] | select(.latestInFeatureVersion == true) | .downloadUrl")
-    URL_ARM64=$(curl -s "https://api.bell-sw.com/v1/liberica/releases?version-feature=${VERSION}&os=linux&arch=arm&bitness=64&package-type=tar.gz&bundle-type=jdk" | jq -r ".[] | select(.latestInFeatureVersion == true) | .downloadUrl")
+    URL_X64=$(curl -s "https://api.bell-sw.com/v1/liberica/releases?version-feature=${VERSION}&os=linux&arch=x86&bitness=64&package-type=tar.gz&bundle-type=jdk" | jq -r ".[] | select(.latestInFeatureVersion == true) | .downloadUrl" | head -n 1)
+    URL_ARM64=$(curl -s "https://api.bell-sw.com/v1/liberica/releases?version-feature=${VERSION}&os=linux&arch=arm&bitness=64&package-type=tar.gz&bundle-type=jdk" | jq -r ".[] | select(.latestInFeatureVersion == true) | .downloadUrl" | head -n 1)
 
     if [ -z "$URL_X64" ] || [ "$URL_X64" = "null" ]; then echo "Warning: Could not find x64 URL for version ${VERSION}"; fi
     if [ -z "$URL_ARM64" ] || [ "$URL_ARM64" = "null" ]; then echo "Warning: Could not find arm64 URL for version ${VERSION}"; fi
