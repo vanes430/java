@@ -24,6 +24,7 @@ jobs:
         vendor: [adoptium, bellsoft, corretto, graalee, zulu, graalee_numa]
         os: [debian, rocky]
         version: [21, 25]
+        arch: [amd64, arm64]
         include:
           - arch: amd64
             platform: linux/amd64
