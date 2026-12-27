@@ -24,7 +24,7 @@ RUN set -e; \
     fi; \
     curl -fL -o /tmp/zulu.tar.gz "${URL}" && \
     mkdir -p /opt/java/zulu && \
-    bsdtar -xf /tmp/*.tar.gz -C /opt/java/zulu --strip-components 1 && \
+    bsdtar --no-xattrs -xf /tmp/*.tar.gz -C /opt/java/zulu --strip-components 1 && \
     chmod -R +rX /opt/java && \
     rm /tmp/zulu.tar.gz
 

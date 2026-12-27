@@ -24,7 +24,7 @@ RUN set -e; \
     fi; \
     curl -fL -o /tmp/openjdk.tar.gz "${URL}" && \
     mkdir -p /opt/java/openjdk && \
-    bsdtar -xf /tmp/*.tar.gz -C /opt/java/openjdk --strip-components 1 && \
+    bsdtar --no-xattrs -xf /tmp/*.tar.gz -C /opt/java/openjdk --strip-components 1 && \
     chmod -R +rX /opt/java && \
     rm /tmp/openjdk.tar.gz
 

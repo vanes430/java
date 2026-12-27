@@ -24,7 +24,7 @@ RUN set -e; \
     fi; \
     curl -fL -o /tmp/graalvm.tar.gz "${URL}" && \
     mkdir -p /opt/java/graalvm && \
-    bsdtar -xf /tmp/*.tar.gz -C /opt/java/graalvm --strip-components 1 && \
+    bsdtar --no-xattrs -xf /tmp/*.tar.gz -C /opt/java/graalvm --strip-components 1 && \
     chmod -R +rX /opt/java && \
     rm /tmp/graalvm.tar.gz
 

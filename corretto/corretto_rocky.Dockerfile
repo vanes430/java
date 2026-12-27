@@ -24,7 +24,7 @@ RUN set -e; \
     fi; \
     curl -fL -o /tmp/corretto.tar.gz "${URL}" && \
     mkdir -p /opt/java/corretto && \
-    bsdtar -xf /tmp/*.tar.gz -C /opt/java/corretto --strip-components 1 && \
+    bsdtar --no-xattrs -xf /tmp/*.tar.gz -C /opt/java/corretto --strip-components 1 && \
     chmod -R +rX /opt/java && \
     rm /tmp/corretto.tar.gz
 

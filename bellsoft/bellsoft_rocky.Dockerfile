@@ -24,7 +24,7 @@ RUN set -e; \
     fi; \
     curl -fL -o /tmp/bellsoft.tar.gz "${URL}" && \
     mkdir -p /opt/java/bellsoft && \
-    bsdtar -xf /tmp/*.tar.gz -C /opt/java/bellsoft --strip-components 1 && \
+    bsdtar --no-xattrs -xf /tmp/*.tar.gz -C /opt/java/bellsoft --strip-components 1 && \
     chmod -R +rX /opt/java && \
     rm /tmp/bellsoft.tar.gz
 
