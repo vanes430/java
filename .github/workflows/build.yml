@@ -38,7 +38,7 @@ jobs:
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
-          password: ${{ secrets.PAT_TOKEN }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Generate and Build All Versions
         run: |
@@ -55,6 +55,8 @@ jobs:
             echo "--- Building $TAG_NAME ---"
             docker buildx build --platform linux/amd64,linux/arm64 \
               --provenance=false --sbom=false -f "$dockerfile" \
+              --cache-from type=gha,scope=${{ matrix.vendor }}-${TAG_NAME} \
+              --cache-to type=gha,mode=max,scope=${{ matrix.vendor }}-${TAG_NAME} \
               -t ${{ env.REGISTRY }}/${{ github.repository_owner }}/java:"$TAG_NAME" --push .
           done
 
@@ -65,6 +67,8 @@ jobs:
             echo "--- Building $TAG_NAME ---"
             docker buildx build --platform linux/amd64,linux/arm64 \
               --provenance=false --sbom=false -f "$dockerfile" \
+              --cache-from type=gha,scope=${{ matrix.vendor }}-${TAG_NAME} \
+              --cache-to type=gha,mode=max,scope=${{ matrix.vendor }}-${TAG_NAME} \
               -t ${{ env.REGISTRY }}/${{ github.repository_owner }}/java:"$TAG_NAME" --push .
           done
 
@@ -80,6 +84,6 @@ jobs:
         with:
           package-name: 'java'
           package-type: 'container'
-          token: ${{ secrets.PAT_TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
           min-versions-to-keep: 40
           delete-only-untagged-versions: 'true'
